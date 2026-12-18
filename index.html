@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>营养服务台 · 侧边栏四件套</title>
+<style>
+:root{
+  --navy:#0f3d5c;--navy2:#16557d;--blue:#2b7cb3;--teal:#1f8a8a;
+  --brown:#8a5a2b;--plum:#8e3b52;--amber:#c77700;--green:#2e8b57;
+  --bg:#f2f4f6;--card:#fff;--line:#e3e8ec;--txt:#1f2933;--txt2:#5b6b7b;
+  --warn:#d93025;--ok:#2e8b57;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.7;padding-bottom:40px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 16px}
+header h1{margin:0;font-size:19px;letter-spacing:.5px}
+header p{margin:6px 0 0;font-size:12.5px;opacity:.85}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px}
+.tabs{display:flex;gap:6px;margin:12px 0 14px;background:#fff;padding:6px;border-radius:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);position:sticky;top:0;z-index:20}
+.tab{flex:1;text-align:center;padding:9px 4px;font-size:13px;border-radius:8px;cursor:pointer;
+  color:var(--txt2);font-weight:600;transition:.18s;white-space:nowrap}
+.tab.on{background:var(--navy);color:#fff}
+.panel{display:none;animation:fade .25s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+.card h2 .dot{width:8px;height:26px;border-radius:4px;background:var(--blue);flex:none}
+.card .sub{margin:0 0 12px;font-size:12.5px;color:var(--txt2);padding-left:16px}
+h3{font-size:15px;margin:16px 0 8px;padding-left:9px;border-left:3px solid var(--blue)}
+.hint{background:#f0f6fa;border:1px dashed #b9d3e6;border-radius:8px;padding:9px 11px;font-size:12.5px;
+  color:#33566e;margin:10px 0}
+.copy{background:#fbfcfd;border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:6px;padding:11px 12px;font-size:13.5px;line-height:1.75;white-space:pre-line;
+  color:#243447;position:relative}
+.copl{display:inline-block;margin:8px 0 0;font-size:11.5px;color:var(--blue);cursor:pointer;
+  border:1px solid var(--blue);border-radius:5px;padding:2px 9px;font-weight:600}
+.copl:active{background:var(--blue);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#eef3f7;font-weight:600;color:#26415a}
+td.k{background:#fafbfc;font-weight:600;width:26%}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#e8f0f6;
+  color:#2b6291;margin:2px 4px 2px 0;font-weight:600}
+.pill.r{background:#fdecea;color:var(--warn)}
+.pill.g{background:#e6f5ec;color:var(--ok)}
+.warnbox{background:#fdf0ef;border:1px solid #f4c8c3;border-radius:8px;padding:10px 12px;font-size:12.8px;color:#8a2318;margin:10px 0}
+.okbox{background:#eef8f2;border:1px solid #bfe3cd;border-radius:8px;padding:10px 12px;font-size:12.8px;color:#1d5c37;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.mini{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px}
+.mini b{display:block;font-size:13.5px;margin-bottom:4px;color:var(--navy)}
+.mini span{font-size:12.5px;color:var(--txt2)}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff}
+summary{padding:9px 11px;font-size:13.5px;font-weight:600;cursor:pointer;color:#26415a}
+details[open] summary{border-bottom:1px solid var(--line)}
+.det{padding:10px 11px;font-size:13px}
+.num{counter-reset:n}
+.step{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.step:last-child{border:0}
+.step:before{counter-increment:n;content:counter(n);position:absolute;left:4px;top:11px;width:19px;height:19px;
+  background:var(--navy);color:#fff;border-radius:50%;font-size:11px;text-align:center;line-height:19px;font-weight:700}
+footer{text-align:center;font-size:11.5px;color:#8a99a8;padding:16px 0}
+.srch{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin-bottom:10px;
+  font-family:inherit}
+.tagbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tg{font-size:11.5px;padding:3px 9px;border-radius:11px;background:#fff;border:1px solid var(--line);
+  color:var(--txt2);cursor:pointer;font-weight:600}
+.tg.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>营养服务台</h1>
+  <p>企微侧边栏四件套 · 员工 1v1 调用版 ｜ V1.0</p>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab on" data-t="p1">① 吃法速查</div>
+    <div class="tab" data-t="p2">② 配料代看</div>
+    <div class="tab" data-t="p3">③ 超市速查</div>
+    <div class="tab" data-t="p4">④ 风险食材</div>
+  </div>
+
+  <!-- ========== 面板1 ========== -->
+  <div class="panel on" id="p1">
+    <div class="card">
+      <h2><span class="dot"></span>吃法速查</h2>
+      <p class="sub">客户问「怎么吃／怎么存／能不能停」时调用 · 全渠道数字唯一出处</p>
+
+      <div class="warnbox"><b>六个数只认这一处。</b>任何卡片、话术、朋友圈出现吃法数字，必须与本页一致，不得自行改写。</div>
+
+      <h3>核心六条（可整段转发）</h3>
+      <div class="copy">【服用与存放速查】
+① 包装　每盒30条独立装，撕一条吃一条，不用分装盒
+② 存放　在家冷藏；出门常温带，避暴晒、别放车内前挡和暖气边，不用冰袋
+③ 吃法　3岁+及成人可干吃，配不超40℃温水；0-3岁一律冲服，温水温奶都行，喂完竖抱防呛咳
+④ 时间　忧诺宁睡前2小时；其余四款不限早晚，每天固定一个时间
+⑤ 错峰　与抗生素、油腻生冷饮食间隔2小时（幽卫乐四联期严格遵医嘱）
+⑥ 变动期　换季、出差、熬夜、打疫苗前后：照常吃，不加量不换时间不停服；漏吃1-2天不补双倍</div>
+      <span class="copl" data-c="copy">复制这段</span>
+
+      <h3>分款要点</h3>
+      <table>
+        <tr><th>款式</th><th>时间</th><th>特别提示</th></tr>
+        <tr><td class="k">贝益可</td><td>固定时段</td><td>0-3岁一律冲服；配温奶温米糊；喂完竖抱</td></tr>
+        <tr><td class="k">利敏舒</td><td>固定时段</td><td>新食材一次只试一种；盯乳清蛋白与酪蛋白</td></tr>
+        <tr><td class="k">达抗元</td><td>固定时段</td><td>可与餐同服；配方里燕麦杂粮属正常</td></tr>
+        <tr><td class="k">幽卫乐</td><td>固定时段</td><td>四联治疗期遵医嘱；分餐公筷；与抗生素错峰2h</td></tr>
+        <tr><td class="k">忧诺宁</td><td>睡前2小时</td><td>下午2点后避咖啡因；跨时区按当地时间睡前2h</td></tr>
+      </table>
+
+      <h3>月龄质地落点（一屏看完）</h3>
+      <table>
+        <tr><th>月龄</th><th>质地</th><th>餐次／奶量</th></tr>
+        <tr><td class="k">6月</td><td>全糊泥状，无颗粒，软豆腐般</td><td>1次/日起1-2勺；奶量按需</td></tr>
+        <tr><td class="k">7-9月</td><td>泥末碎末，可带小颗粒</td><td>1-2次/日；700-800ml</td></tr>
+        <tr><td class="k">10-12月</td><td>碎丁指状，练咀嚼</td><td>2-3次/日；600-700ml</td></tr>
+        <tr><td class="k">1-2岁</td><td>块状，近家庭餐少盐</td><td>3餐+2加餐；400-600ml</td></tr>
+        <tr><td class="k">2-3岁</td><td>接近成人，小块</td><td>3餐+2加餐；约400ml</td></tr>
+      </table>
+
+      <h3>高频追问快答</h3>
+      <details><summary>出差／ Travel 带几条？要冰袋吗？</summary><div class="det">
+      按出行天数抓几条塞包里即可，不用分装盒、不用冰袋。常温带没问题，唯一要避开的是高温暴晒、车内前挡、暖气边。</div></details>
+      <details><summary>能不能混在奶粉／粥里？</summary><div class="det">
+      可以，0-3岁本就建议冲服。注意水温不超40℃，冲好后当次喝完，不留到下一顿。</div></details>
+      <details><summary>打疫苗前后要不要停？</summary><div class="det">
+      照常吃，不停服。条装产品不替代疫苗，也不影响疫苗。</div></details>
+      <details><summary>拉肚子／吐了怎么办？</summary><div class="det">
+      急性期先停，等能小口喝水了再恢复服用，恢复后不加量不补量。持续呕吐腹泻、精神差请立即就医。</div></details>
+    </div>
+  </div>
+
+  <!-- ========== 面板2 ========== -->
+  <div class="panel" id="p2">
+    <div class="card">
+      <h2><span class="dot" style="background:var(--teal)"></span>配料表代看</h2>
+      <p class="sub">客户拍包装／外卖菜单时调用 · 24小时内回复</p>
+
+      <div class="hint">收图第一句先回这个，别等想好答案再吭声：<br>
+      「已收到，24小时内给您结论。顺手再拍一下营养成分表，我判断得更准。」</div>
+
+      <h3>三步看（可整段转发客户）</h3>
+      <div class="copy">【配料表三步看】
+一看　配料表按含量从多到少排，前三位决定这东西是什么
+二看　营养成分表 NRV%：钠 ≥20% 就是高钠
+三看　有没有这三样：咖啡因、酒精、蜂蜜（1岁内禁用）
+拿不准就拍给我，24小时内给你结论</div>
+      <span class="copl" data-c="copy">复制这段</span>
+
+      <h3>判定三条线（员工自用）</h3>
+      <table>
+        <tr><th>看什么</th><th>不通过</th><th>怎么回</th></tr>
+        <tr><td class="k">糖</td><td>白砂糖等进前三位</td><td>不建议买 → 糖排第一 → 选同品牌无糖款</td></tr>
+        <tr><td class="k">钠</td><td>&gt;400mg/100g 或 NRV%≥20%</td><td>这款偏咸 → 钠偏高 → 换低钠款或减量</td></tr>
+        <tr><td class="k">禁用项</td><td>咖啡因／酒精／蜂蜜任一出现</td><td>不能吃 → 含XX → 换无糖原味款</td></tr>
+      </table>
+
+      <h3>回复模板：结论 → 原因 → 替代</h3>
+      <div class="copy">① 【不建议买】这款不建议买／白砂糖排在配料表第一位／选同品牌无糖款更合适
+② 【大人可吃】宝宝不能吃，大人可以吃／含蜂蜜，1岁内禁用／给宝宝换无糖原味款
+③ 【可以买】这款可以／前三位没有糖、钠也不高／正常吃，注意别一次吃太多
+④ 【看不清】图片有点糊，麻烦再拍一下营养成分表那面，我给您准确结论</div>
+      <span class="copl" data-c="copy">复制模板</span>
+
+      <div class="okbox"><b>沉淀规则：</b>同一品牌同一 SKU 被问到第 3 次，就写进《红灯食材库》，之后自动秒回，不再占人力。</div>
+
+      <h3>外卖／网购下单备注（客户可直接复制）</h3>
+      <div class="copy">少盐少酱、不要辣、酱汁分开装，不要含糖饮料，谢谢</div>
+      <span class="copl" data-c="copy">复制备注</span>
+    </div>
+  </div>
+
+  <!-- ========== 面板3 ========== -->
+  <div class="panel" id="p3">
+    <div class="card">
+      <h2><span class="dot" style="background:var(--green)"></span>超市速查</h2>
+      <p class="sub">客户问「买什么」时调用 · 存手机对着买</p>
+
+      <h3>三看三避（可整段转发）</h3>
+      <div class="copy">【逛超市速查】
+三看：看配料表前三位、看钠 NRV%（≥20%就是高钠）、看有无咖啡因酒精蜂蜜
+三避：避白砂糖进前三位、避钠&gt;400mg/100g、避复合调料和香精色素
+拿不准拍给我，24小时内回</div>
+      <span class="copl" data-c="copy">复制这段</span>
+
+      <h3>品类怎么拿</h3>
+      <table>
+        <tr><th>品类</th><th>拿这个</th><th>避开</th></tr>
+        <tr><td class="k">乳品</td><td>无糖原味酸奶、全脂纯奶、水解配方（按医嘱）</td><td>风味发酵乳、含糖酸奶、乳饮料</td></tr>
+        <tr><td class="k">主食</td><td>强化铁米粉、小米、燕麦、藜麦</td><td>含糖麦圈、即食甜麦片</td></tr>
+        <tr><td class="k">零食</td><td>原味米饼、无糖果泥</td><td>果冻、硬糖、整粒坚果、夹心饼干</td></tr>
+        <tr><td class="k">饮品</td><td>温水、无咖啡因饮品</td><td>含咖啡因饮料、果汁、酒精</td></tr>
+        <tr><td class="k">调味</td><td>低钠少添加、单一成分</td><td>复合调料、辣酱芥末、高钠卤汁</td></tr>
+        <tr><td class="k">肉鱼</td><td>鲜或分装冷冻里脊、鳕鱼鲈鱼</td><td>刺身、重腌、反复解冻</td></tr>
+      </table>
+
+      <h3>五款人群临场一句</h3>
+      <div class="grid">
+        <div class="mini"><b>贝益可</b><span>前三位有糖即放回；米粉选强化铁</span></div>
+        <div class="mini"><b>利敏舒</b><span>盯过敏原位次；大豆番茄茄子后试</span></div>
+        <div class="mini"><b>达抗元</b><span>钠偏高不买；深色蔬菜过半</span></div>
+        <div class="mini"><b>幽卫乐</b><span>油腻排前二不买；低脂无糖乳制品</span></div>
+        <div class="mini"><b>忧诺宁</b><span>避开可可咖啡因；不加糖果汁</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 面板4 ========== -->
+  <div class="panel" id="p4">
+    <div class="card">
+      <h2><span class="dot" style="background:var(--plum)"></span>风险食材</h2>
+      <p class="sub">客户问「这个能吃吗」时调用 · 与红灯库同源</p>
+
+      <input class="srch" id="q" placeholder="搜索食材，如：蜂蜜、坚果、咖啡…">
+      <div class="tagbar" id="tags">
+        <span class="tg on" data-f="all">全部</span>
+        <span class="tg" data-f="禁">绝对禁</span>
+        <span class="tg" data-f="龄">月龄限</span>
+        <span class="tg" data-f="慎">人群慎</span>
+      </div>
+      <table id="tb">
+        <tr><th>食材</th><th>级别</th><th>说明</th></tr>
+        <tr data-f="禁"><td class="k">蜂蜜</td><td><span class="pill r">1岁内禁</span></td><td>1岁内绝对禁用，无例外</td></tr>
+        <tr data-f="禁"><td class="k">整粒坚果</td><td><span class="pill r">高危形态</span></td><td>呛咳风险，一律磨粉或酱；果冻同理</td></tr>
+        <tr data-f="禁"><td class="k">酒精</td><td><span class="pill r">禁</span></td><td>含酒精饮品与料理酒均避</td></tr>
+        <tr data-f="禁"><td class="k">咖啡因</td><td><span class="pill r">禁</span></td><td>咖啡浓茶可可可乐；助眠人群下午2点后严格避</td></tr>
+        <tr data-f="龄"><td class="k">盐</td><td><span class="pill">月龄限</span></td><td>1-2岁 0-1.5g/日；不加盐糖是6月档铁律</td></tr>
+        <tr data-f="龄"><td class="k">蛋白</td><td><span class="pill">月龄限</span></td><td>6月先蛋黄1/4起；1岁后全蛋；利敏舒蛋白后试</td></tr>
+        <tr data-f="龄"><td class="k">全脂纯奶</td><td><span class="pill">月龄限</span></td><td>1岁后作为主饮；1岁内以母乳配方奶为主</td></tr>
+        <tr data-f="龄"><td class="k">葡萄圣女果</td><td><span class="pill">月龄限</span></td><td>10-12月起须切半，防呛</td></tr>
+        <tr data-f="慎"><td class="k">牛羊肉</td><td><span class="pill">人群慎</span></td><td>后试食材，鸡猪先上；利敏舒尤其注意</td></tr>
+        <tr data-f="慎"><td class="k">虾蟹贝类</td><td><span class="pill">人群慎</span></td><td>白肉鱼先试，虾蟹贝类后试</td></tr>
+        <tr data-f="慎"><td class="k">大豆及豆制品</td><td><span class="pill">人群慎</span></td><td>大豆类后试；嫩豆腐压碎可用</td></tr>
+        <tr data-f="慎"><td class="k">热带水果猕猴桃</td><td><span class="pill">人群慎</span></td><td>后试；苹果香蕉梨优先</td></tr>
+        <tr data-f="慎"><td class="k">番茄茄子</td><td><span class="pill">人群慎</span></td><td>利敏舒后试；番茄去皮去籽</td></tr>
+        <tr data-f="慎"><td class="k">粗纤维多的菜</td><td><span class="pill">人群慎</span></td><td>幽卫乐人群避开；选南瓜山药冬瓜</td></tr>
+        <tr data-f="慎"><td class="k">生冷高油辣</td><td><span class="pill">人群慎</span></td><td>聚会席间重点避；幽卫乐尤其严格</td></tr>
+      </table>
+
+      <div class="warnbox"><b>不以化验单阳性盲目忌口。</b>过敏原判断以医嘱与实测为准，本页只做生活调理参考，不诊断、不替代医院结论。</div>
+    </div>
+  </div>
+
+  <footer>品质生活 · 营养支持 ｜ V1.0 ｜ 本页只提供营养支持建议，不诊断不治病</footer>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById(t.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+document.querySelectorAll('.copl').forEach(function(b){
+  b.onclick=function(){
+    var el=document.querySelector('.'+b.dataset.c)||b.previousElementSibling;
+    var tx=el.innerText;
+    var ta=document.createElement('textarea');ta.value=tx;ta.style.position='fixed';ta.style.opacity=0;
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');b.innerText='已复制';setTimeout(function(){b.innerText='复制这段'},1500);}
+    catch(e){b.innerText='长按选中复制';}
+    document.body.removeChild(ta);
+  };
+});
+var q=document.getElementById('q'),cur='all';
+function flt(){
+  var kw=q.value.trim();
+  document.querySelectorAll('#tb tr').forEach(function(r,i){
+    if(i===0)return;
+    var okf=(cur==='all')||(r.dataset.f===cur);
+    var okk=!kw||r.innerText.indexOf(kw)>-1;
+    r.style.display=(okf&&okk)?'':'none';
+  });
+}
+q.oninput=flt;
+document.querySelectorAll('#tags .tg').forEach(function(g){
+  g.onclick=function(){
+    document.querySelectorAll('#tags .tg').forEach(function(x){x.classList.remove('on')});
+    g.classList.add('on');cur=g.dataset.f;flt();
+  };
+});
+</script>
+
+<div style="max-width:820px;margin:18px auto 0;padding:0 14px;">
+  <div style="background:#fff;border:1px solid #e3e8ec;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#8a99a8;line-height:1.7;">
+    营养服务台 · 员工1v1调用版 V1.0　|　内部话术口径，仅限企业内部使用，请勿外传。<br>
+    内容如有调整，以最新版为准。
+  </div>
+</div>
+
+</body>
+</html>
